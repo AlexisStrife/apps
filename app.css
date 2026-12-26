@@ -1,0 +1,26 @@
+@font-face{font-family:Saira;font-weight:500;font-display:swap;src:url(font-500.woff2) format('woff2')}
+@font-face{font-family:Saira;font-weight:700;font-display:swap;src:url(font-700.woff2) format('woff2')}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#f4c21b;color:#10201f;font:500 17px/1.35 Saira,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+header{padding:calc(env(safe-area-inset-top,0px) + 18px) max(24px,env(safe-area-inset-right,0px)) 16px max(24px,env(safe-area-inset-left,0px))}
+h1{margin:0;font-size:36px;line-height:1.05;font-weight:700}
+main{flex:1 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-auto-rows:minmax(300px,1fr)}
+a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:24px;text-decoration:none;color:#fff;background:#2b2d42;-webkit-tap-highlight-color:transparent}
+a.pale{color:#10201f}
+.pic{width:min(74%,46vh,340px);aspect-ratio:1;border-radius:18%;object-fit:contain;transition:transform .18s ease-out}
+.letter{display:grid;place-items:center;font-size:130px;font-weight:700;line-height:1}
+.name{display:block;font-size:30px;line-height:1.1;font-weight:700;overflow-wrap:anywhere}
+.about{display:block;max-width:30ch;margin-top:4px}
+a:hover .pic{transform:scale(1.05)}a:active .pic{transform:scale(.96)}
+a:focus-visible{outline:5px solid #f4c21b;outline-offset:-9px}
+@media(max-width:699px){
+  main{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(150px,1fr);padding-bottom:0}
+  a{flex-direction:row;justify-content:flex-start;text-align:left;gap:14px;padding:12px 20px 12px 12px}
+  .pic{width:min(38vw,170px);flex:none}.letter{font-size:80px}.name{font-size:28px}
+  .many{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(190px,auto)}
+  .many a{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:12px 10px 18px}
+  .many .name{font-size:21px}.many .about{display:none}
+  a:last-child{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.pic{transition:none}}
